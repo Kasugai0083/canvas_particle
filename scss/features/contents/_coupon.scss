@@ -1,0 +1,128 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+	クーポン
+====================================================================*/
+.coupon {
+	text-align: center;
+}
+.coupon .coupon-img{
+	position: relative;
+	width: 22rem;
+	margin: 1rem auto ;
+}
+.coupon .coupon-img_am {
+	background: var(--pale);
+	border: var(--main-color) solid 3px;
+	border-right: var(--main-color) dotted 2px;
+	width: 80%;
+	padding: 0.25rem 0 0.25rem 0.25rem;
+	font-size: 1.8rem;
+	font-weight: 700;
+	color: var(--main-color);
+	text-align: center;
+}
+.coupon .coupon-img_am span {
+	display: block;
+	border: var(--main-color) solid 1px;
+	border-right: none;
+	padding: 1.5rem 0.5rem;
+}
+.coupon .coupon-img_am span strong{
+	font-size: 3.0rem;
+}
+.coupon .coupon-img_am span small {
+	display: inline-block;
+	border: var(--main-color) solid 1px;
+	border-top: none;
+	border-bottom: none;
+	border-radius: 0.5rem;
+	padding: 0 0.5rem;
+	font-size: 1.2rem;
+}
+.coupon .coupon-img_am span small strong{
+	font-size: 2rem;
+}
+.coupon .coupon_ticket {
+	position: absolute;
+	background: var(--pale);
+	border: var(--main-color) solid 3px;
+	border-left: none;
+	width: 20%;
+	height: 100%;
+	padding: 0.25rem 0.25rem 0.25rem 0;
+	top: 0;
+	right: 0;
+	font-weight: 700;
+	color: var(--main-color);
+	word-break: keep-all;
+}
+.coupon .coupon_ticket span{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: var(--main-color) solid 1px;
+	border-left: none;
+	width: 98%;
+	height: 98%;
+}
+.coupon .coupon_ticket span p{
+	transform: rotate(-90deg);
+}
+.coupon .sumi:after{
+	position: absolute;
+	content: "利用済み";
+	background: rgba(255,255,255,0.8);
+	border: var(--red) solid 0.3rem;
+	border-radius: 0.5rem;
+	padding: 0.5rem;
+	font-size: 2.6rem;
+	font-weight: 700;
+	color: var(--red);
+	top: 2rem;
+	right: 0;
+	animation: scale-down-center-roll_15 0.4s 0.8s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+.coupon .sumi .coupon_ticket{
+	animation: mogiri 1.2s 0.5s ease-in-out both;
+}
+.coupon .coupon-detail{
+	margin: 2rem auto;
+	width: 25rem;
+	text-align: left;
+}
+.coupon .exchange-btn {
+	text-align: center;
+	margin: 2rem 0 1rem;
+}
+.coupon .exchange-btn label {
+	display: block;
+	margin-bottom: 1rem;
+	font-weight: 700;
+}
+.coupon .exchange-btn p {
+	font-size: 1.2rem;
+}
+.coupon .caution{
+	width: 25rem;
+	margin: 1rem auto 0;
+	font-size: 1.0rem;
+}
+.coupon .coupon-result {
+	text-align: center;
+	background: var(--pale);
+	padding: 2rem 0;
+	margin: 2rem auto;
+}
+.coupon .coupon-result dt{
+	font-weight: 700;
+}
+.coupon .coupon-result dd + dt{
+	margin-top: 1rem;
+}
+.coupon .coupon-result dd{
+	font-size: 2.2rem;
+}

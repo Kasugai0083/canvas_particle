@@ -1,0 +1,92 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　アンケート画面設定
+====================================================================*/
+.question{
+  counter-reset: number;
+}
+.question dt::before{
+	position: relative;
+  counter-increment: number;
+  content: "問" counter(number) "：";
+	word-break: keep-all;
+}
+
+.questionnaire select{
+	width: 100%;
+}
+.choices1-choices,.choices2-choices,.choices3-choices{
+	display: none;
+}
+.questionnaire:has(.choices1:checked) .choices1-choices{
+	display: block;
+}
+.questionnaire:has(.choices2:checked) .choices2-choices{
+	display: block;
+}
+.questionnaire:has(.choices3:checked) .choices3-choices{
+	display: block;
+}
+.questionnaire:has(.choices1:checked) .no-choices,
+.questionnaire:has(.choices2:checked) .no-choices,
+.questionnaire:has(.choices3:checked) .no-choices{
+	display: none;
+}
+.questionnaire_popup{
+	display: none;
+	position: fixed;
+	background: rgba(0, 0, 0, 0.8);
+	width: 100%;
+	height: 100%;
+	padding: 5rem 2rem 0;
+	top: 0;
+	left: 0;
+	z-index: 500;
+}
+.questionnaire_popup .inner {
+	background: var(--white);
+	border-radius: 2rem;
+	padding: 3rem 2rem;
+	text-align: center;
+}
+.questionnaire_popup .inner p{
+	font-size: 2.0rem;
+	font-weight: 700;
+}
+.questionnaire_popup .inner p span{
+	font-size: 1.3em;
+	color: var(--red);
+}
+.questionnaire_popup .flex{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 2rem;
+	margin-top: 2rem;
+}
+.questionnaire_popup .btn{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: var(--light-gray);
+	border: solid 0.3rem;
+	border-radius: 1rem;
+	width: 12rem;
+	height: 5.5rem;
+	padding: 0.4rem;
+	font-family: var(--main-font);
+	color: var(--white);
+	font-size: 1.8rem;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	transform: rotateZ(0deg);
+}
+.questionnaire_popup .btn.bt_submit{
+	background-color: var(--red);
+}

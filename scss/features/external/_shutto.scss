@@ -1,0 +1,69 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/* shutto翻訳利用時 */
+.change_lang{
+	position: absolute;
+	background: var(--white);
+	border-left: var(--main-color) solid 0.1rem;
+	border-bottom: var(--main-color) solid 0.1rem;
+	border-radius: 0 0 0 1.0rem;
+	width: 13.0rem;
+	height: 3.4rem;
+	right: 0;
+	top: 0;
+	/* box-shadow: 0 0.4rem 0 rgba(0, 0, 0, 0.1); */
+}
+body:has(.attention) header{
+	z-index: auto;
+}
+body:has(.attention) .change_lang{
+	position: fixed;
+	z-index: 101;
+}
+.change_lang dt{
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	width: 12.0rem;
+	height: 3.4rem;
+	padding: 0.5rem;
+	color: var(--main-color);
+	font-weight: 500;
+}
+.change_lang dt::before{
+	position: relative;
+	font-family: var(--ms);
+	content: "\e894";
+	font-size: 1.9rem;
+}
+.change_lang dd{
+	display: none;
+	flex-direction: column;
+	background: #eee;
+	height: fit-content;
+}
+.change_lang dt.active + dd{
+	display: flex;
+}
+.change_lang dd.opne{
+	display: flex;
+}
+.change_lang dd a{
+	padding: 0.5rem;
+	color: var(--black);
+	text-decoration: none;
+}
+.change_lang dd a[data-stt-active] {
+	background: var(--white);
+	pointer-events: none;
+}
+.change_lang dd a[data-stt-disabled] {
+	color: var(--middle-gray);
+}
+
+

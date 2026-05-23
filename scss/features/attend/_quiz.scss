@@ -1,0 +1,124 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　クイズ出題画面
+====================================================================*/
+.quiz {
+}
+.quiz li + li{
+	border-top: var(--border1);
+}
+.quiz li a{
+	position: relative;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	padding: 1rem 3rem 1rem 0.5rem;
+	font-size: 1.6rem;
+	font-weight: 500;
+	color: var(--black);
+	text-decoration: none;
+}
+.quiz li a::after{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5cc";
+	font-weight: 400;
+	right: 0.5rem;
+}
+.quiz li a.sumi{
+	pointer-events: none;
+	color: var(--middle-gray);
+}
+.quiz li a.sumi::after{
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: var(--red) solid 0.3rem;
+	border-radius: 50%;
+	width: 2.0rem;
+	height: 2.0rem;
+	font-family: var(--main-font);
+	content: "済";
+	font-size: 2.0rem;
+	font-weight: 700;
+	color: var(--red);
+}
+.quiz .question {
+	border: 0.2rem solid #ccc;
+	margin-bottom: 2rem;
+	padding: 0.8rem;
+	font-weight: 700;
+	font-size: 1.6rem;
+	word-wrap: break-word;
+}
+.quiz .answer {
+	margin: 3rem auto;
+}
+.quiz input[type="radio"] {
+	display: none;
+}
+.quiz label {
+	display: block;
+	background: #ccc;
+	border-radius: 0.5rem;
+	width: 90%;
+	padding: 1.5rem;
+	margin: 1rem auto;
+	text-align: center;
+	font-size: 1.8rem;
+	font-weight: 700;
+	color: var(--black);
+	transition: .1s;
+}
+.quiz input[type="radio"]:checked + label {
+	background: var(--main-color);
+	color: var(--white);
+}
+.quiz .button{
+	pointer-events: none;
+}
+.quiz:has(input[type="radio"]:checked) .button{
+	background-color: var(--red);
+	pointer-events: all;
+}
+/*--------------------ハズレポップアップ--------------------*/
+.incorrect {
+	display: none;
+	position: fixed;
+	background: rgba(0,0,0,0.8);
+	width: 100%;
+	height: 100%;
+	padding: 1.8rem;
+	top: 0;
+	left: 0;
+	text-align: center;
+	z-index: 200;
+}
+.incorrect div {
+	background: var(--white);
+	border-radius: 1rem;
+	padding: 1rem 1rem 2rem;
+	text-align: center;
+}
+.incorrect .huseikai {
+	color: var(--blue);
+	font-weight: 700;
+	font-size: 4rem;
+}
+.incorrect .message {
+	font-weight: 700;
+}
+.incorrect .close{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 3rem auto 0;
+	font-size: 4rem;
+	color: var(--white);
+	font-variation-settings: 'FILL' 1;
+}

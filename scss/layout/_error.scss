@@ -1,0 +1,30 @@
+// 関数読み込み
+@use "../tools/function" as *;
+
+// 定数読み込み
+@use "../config/const" as *; 
+/*====================================================================
+　PCでアクセス時のエラー表示
+====================================================================*/
+@media screen and (min-width: 481px){
+	html{
+		font-size: 10px;
+	}
+	body{
+		max-width: 750px;
+		margin: auto;
+	}
+	main {
+		max-width: 37.5rem;
+		margin: auto;
+	}
+}
+.view_pc .error{
+	width: 90%;
+	max-width: 500px;
+	margin: 2rem auto;
+}
+.view_pc img{
+	width: 150px;
+	margin: 3rem auto;
+}

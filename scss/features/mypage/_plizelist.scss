@@ -1,0 +1,68 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*--------------------賞品一覧--------------------*/
+.prize-list {
+	padding: 0 2rem;
+	margin: 3rem auto;
+}
+.prize-list li {
+	position: relative;
+	background: var(--white);
+	border-radius: 2rem;
+	padding: 2rem;
+}
+.prize-list li + li {
+	margin-top: 3rem;
+}
+.prize_img{
+	position: relative;
+}
+.rank{
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: baseline;
+	background: var(--main-color);
+	border-radius: 50%;
+	width: 5rem;
+	height: 5rem;
+	top: -2.5rem;
+	left: -2.5rem;
+	color: var(--white);
+	font-size: 3rem;
+	font-weight: 500;
+}
+.rank small{
+	font-size: 1.6rem;
+}
+.winner {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: var(--sub-color);
+	border-radius: 50%;
+	width: 5rem;
+	height: 5rem;
+	right: -2.5rem;
+	bottom: 1rem;
+	font-size: 2.0rem;
+	font-weight: 500;
+	color: var(--white);
+	line-height: 1.1;
+}
+.winner small{
+	font-size: 1.2rem;
+}
+.prize_name{
+	margin: 1rem auto;
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+.prize_detail{
+	margin: 1rem auto;
+}

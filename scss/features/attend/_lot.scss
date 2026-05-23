@@ -1,0 +1,66 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　抽選結果画面
+====================================================================*/
+.lot {
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+.lot .lot-img{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 0 2.0rem;
+	width: 37.5rem;
+	height: 37.5rem;
+	z-index: 2;
+}
+.lot .lot-img img{
+	width: 80%;
+	margin: auto;
+}
+.lot .atari::before{
+	position: absolute;
+	background: url(../img/bg_result.png) no-repeat center center/contain;
+	content: "";
+	width: 60.0rem;
+	height: 60.0rem;
+	z-index: -1;
+	animation: rotate-center 15s linear infinite both;
+}
+.lot .atari{
+	animation: scale-up-center 0.4s 0.3s cubic-bezier(0.175, 0.885, 0.320, 1.275) both;
+}
+.lot .lot-result{
+	position: relative;
+	text-align: center;
+	z-index: 2;
+}
+.lot .lot-result p{
+	margin: 2.0rem auto;
+	font-size: 2.1rem;
+	font-weight: 700;
+}
+.lot .hazure{
+	height: auto;
+}
+
+
+#particlesjs{
+	box-sizing: border-box;
+	position: absolute;
+	display: block;
+	width: 100vw;
+	height: 100dvh;
+	z-index: 1;
+	overflow: unset;
+	animation: fade-in 0.5s 0.7s linear both
+}
+#particlesjs canvas{
+	display: block;
+}

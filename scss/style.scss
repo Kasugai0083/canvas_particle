@@ -1,0 +1,167 @@
+@charset "utf-8";
+// -------------------------------------------------------------------
+// ページ使用設定
+// コメントアウトで使用切り替え
+// -------------------------------------------------------------------
+
+// [Core]CSS関数
+@use "config/variable";
+
+
+// === 共通・レイアウト ================================================
+
+// [Core]リセットCSS
+@use "base/reset";
+
+// [Core]汎用クラス
+@use "base/base";
+
+// [UI]ボタン
+@use "components/button";
+
+// [UI]エラー
+@use "layout/error";
+
+// [Layout]ヘッダー
+@use "layout/header";
+
+// [Layout]フッター
+@use "layout/footer";
+
+
+// === 外部サービス ================================================
+
+// [UI]SNS関連
+// @use "features/external/share";
+
+// [UI]Shutto翻訳
+// @use "features/external/shutto";
+
+// [Layout]lineログイン
+// @use "features/external/line";
+
+
+// === マイページ ================================================
+
+// [Layout]マイページメイン
+@use "features/mypage/index";
+
+// [Layout]スタンプ帳
+@use "features/mypage/stamplist";
+
+// [Layout]賞品リスト
+@use "features/mypage/plizelist";
+
+// [UI]スタンプポップアップ
+// @use "features/mypage/stamp_popup";
+
+
+// === トピックス ================================================
+
+// [Layout/UI] トピックス
+@use "features/topics/topics";
+
+
+// === エリア ================================================
+
+// [Layout]マップ
+// @use "features/area/map";
+
+// [Layout]エリアリスト
+// @use "features/area/area_list";
+
+// [Layout]地点リスト
+@use "features/area/spot_list";
+
+// [Layout]地点詳細
+@use "features/area/spot_detail";
+
+
+// === ユーザー参加 ================================================
+
+// [Layout/UI]クイズ
+// @use "features/attend/quiz";
+
+// [Layout/UI]抽選
+// @use "features/attend/lot";
+
+// [Layout/UI]スクラッチ
+// @use "features/attend/scratch";
+
+
+// === キャンペーンコンテンツ ================================================
+
+// [Layout]スタンプ取得
+@use "features/contents/getstamp";
+
+
+// [Layout]賞品引換
+// @use "features/contents/exchange";
+
+// [Layout]クーポン
+// @use "features/contents/coupon";
+
+// [Layout]壁紙
+// @use "features/contents/wallpaper";
+
+// [Layout]認定証
+// @use "features/contents/certification";
+
+
+// === フォーム ================================================
+
+// [Layout/UI]フォーム汎用
+@use "features/form/form";
+
+// [Layout/UI]アンケート
+// @use "features/form/question";
+
+// [Layout/UI]言語選択
+// @use "features/form/language";
+
+
+// === ガイドライン ================================================
+
+// [Layout]利用規約
+@use "features/guideline/rule";
+
+// [Layout]参加時のご注意
+@use "features/guideline/join_attention";
+
+// [Layout]よくある質問
+@use "features/guideline/faq";
+
+// [Layout]自動翻訳
+@use "features/guideline/translate";
+
+// [Layout]QRが読み込めない場合
+// @use "features/guideline/qanda";
+
+// === サブページ ================================================
+
+// [Layout]賞品一覧ページ
+// @use "features/pages/prize_page";
+
+// [Layout]履歴
+// @use "features/pages/history";
+
+
+// === レア ================================================
+
+// [Layout]電子スタンプ
+// @use "features/pages/el_stamp";
+
+// [Layout]ランキング
+// @use "features/pages/ranking";
+
+// [Layout]アルバム
+// @use "features/pages/album";
+
+// [Layout]音声再生
+// @use "features/pages/play";
+
+// [Layout]本
+// @use "features/contents/book";
+
+
+@import url("./animation.css");

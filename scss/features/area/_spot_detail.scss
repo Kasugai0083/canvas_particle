@@ -1,0 +1,71 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　地点詳細画面
+====================================================================*/
+.spot {
+}
+.message-unacquired {
+	margin: 2.5rem auto;
+	color: var(--red);
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.message-sumi {
+	margin: 2.5rem auto;
+	color: #999;
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.message-gps {
+	border: 0.2rem solid #eee;
+	padding: 0.5rem;
+	margin: 2rem auto;
+	font-size: var(--default_font_size);
+}
+
+.spot .spot-img {
+	position: relative;
+	margin: 2rem auto;
+}
+.spot .spot-detail {
+	border: 0.1rem solid #ccc;
+	border-collapse: collapse;
+	margin: 2rem 0;
+	width: 100%;
+	text-align: left;
+}
+.spot .spot-detail tr:has(td:empty){
+	display: none;
+}
+.spot .spot-detail tr:nth-of-type(n+2){
+	border-top: #eee solid 0.1rem;
+}
+.spot .spot-detail th,
+.spot .spot-detail td {
+	padding: 1rem 0.5rem;
+	word-break: break-word;
+}
+.spot .spot-detail th {
+	width: 5em;
+	vertical-align: top;
+	text-align: center;
+}
+.spot .spot-detail td {
+	line-height: 1.2;
+}
+.spot .spot-detail td span{
+	position: relative;
+	display: inline-block;
+	margin-left: 0.5em;
+	top: 0.3rem;
+	font-size: 1.1em;
+}
+.spot .button{
+	margin-top: 2rem;
+}

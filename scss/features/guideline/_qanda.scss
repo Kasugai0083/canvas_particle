@@ -1,0 +1,47 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　QRが読み取れないとき
+====================================================================*/
+.qanda dl{
+	margin-bottom: 2rem;
+}
+.qanda dt{
+	padding: 0.5rem 0;
+	font-weight: 700;
+}
+.qanda dt span{
+	margin-right: 0.5rem;
+	color: var(--main-color);
+	font-size: 1.1em;
+}
+.qanda dd{
+	margin: 0.5rem auto 2rem;
+}
+.qanda dl.q-and-a dt,
+.qanda dl.q-and-a dd{
+	padding-left: 1.25em;
+	text-indent: -1.25em;
+}
+.qanda dd span{
+	margin-right: 0.5rem;
+	color: var(--red);
+	font-weight: 700;
+	font-size: 1.1em;
+}
+.qanda .midashi{
+	background: var(--red);
+	padding: 0.5rem 0.5rem 0.5rem 2.5rem;
+	margin: 0.5rem 0;
+	color: #fff;
+	font-weight: bold;
+}
+.qanda li{
+	margin-top: 0.5rem;
+}
+.qanda li img{
+	margin-top: 1rem;
+}

@@ -1,0 +1,117 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　トピックス(マイページ)
+====================================================================*/
+.topics_top {
+	position: relative;
+	background: var(--white);
+	border-radius: 1rem;
+	padding: 1rem 0.2rem 1.5rem;
+	margin: 2rem auto;
+	width: var(--inner_width);
+}
+.topics_top .title{
+	position: relative;
+	border-bottom: var(--border1);
+	padding-bottom: 0.4rem;
+	font-size: 1.8rem;
+}
+.topics_top ul {
+	margin: 1rem auto 0;
+	padding: 0 2rem;
+}
+.topics_top ul li {
+	width: 100%;
+	padding: 0.25rem 0;
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.topics_top ul li a{
+	color: var(--blue);
+}
+.topics_top ul li span{
+	margin-right: 1em;
+	color: #aaa;
+	font-size: 1.2rem;
+}
+.topics_top .topics_link{
+	position: absolute;
+	display: block;
+	background: var(--main-color);
+	border-radius: 0.5rem;
+	padding: 0.3rem 1.5rem;
+	top: 1rem;
+	right: 1rem;
+	font-size: var(--default_font_size);
+	font-weight: 500;
+	text-align: right;
+	color: var(--white);
+	text-decoration: none;
+	letter-spacing: 0.5rem;
+}
+
+/*====================================================================
+　トピックス(内部ページ)
+====================================================================*/
+.topics_list {
+}
+.topics_list ul {
+	margin: 0 auto;
+}
+.topics_list ul li {
+	position: relative;
+}
+.topics_list ul li a{
+	position: relative;
+	display: block;
+	text-align: left;
+	padding: 0rem 3rem 1.5rem 0;
+	text-decoration: none;
+	color: var(--black);
+}
+.topics_list ul li a::after{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5cc";
+	font-size: 2.5rem;
+	font-variation-settings: 'wght' 300;
+	right: 0;
+	top: calc(50% - 1rem);
+	color: var(--main-color);
+}
+.topics_list ul li + li{
+	border-top: var(--border1);
+	padding-top: 1.5rem;
+}
+.topics_list span{
+	color: var(--dark-gray);
+}
+.topics_list p{
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.topics_list h3,
+.topics_datail h3{
+	margin-bottom: 0.5rem;
+	color: var(--main-color);
+	word-wrap: break-word;
+}
+.topics_datail {
+}
+.topics_datail .date{
+	color: var(--dark-gray);
+	text-align: left;
+}
+.topics_datail .note{
+	text-align: left;
+	margin-bottom: 2rem;
+	word-break: break-word;
+}

@@ -1,0 +1,103 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　履歴画面設定
+====================================================================*/
+.tab {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	background: #aaa;
+	border-radius: 0.5rem 0.5rem 0 0;
+}
+.tab div {
+	color: var(--white);
+	font-weight: 700;
+	font-size: 1.5rem;
+	text-align: center;
+	width: 50%;
+	position: relative;
+}
+.tab div.active {
+	background: var(--red);
+	border-radius: 0.5rem 0.5rem 0 0;
+}
+.tab div.active::after {
+	content: "";
+	display: block;
+	border-right: 2rem solid transparent;
+	border-top: 2rem solid var(--red);
+	border-left: 2rem solid transparent;
+	position: absolute;
+	bottom: -1rem;
+	left: calc(50% - 2rem);
+}
+.tab div a {
+	color: var(--white);
+	display: block;
+	padding: 0.5rem;
+	text-decoration: none;
+}
+.history-list {
+	margin-top: 2rem;
+}
+.history-list div {
+	display: none;
+}
+.history-list .show {
+	display: block;
+}
+
+.history {
+}
+.history ul {
+	margin-bottom: 2rem;
+}
+.history li {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0.5rem 0;
+	font-weight: 700;
+}
+.history li span {
+	display: block;
+}
+.history li .history-date {
+	min-width: fit-content;
+	margin: 0.5rem 0 0;
+	color: var(--dark-gray);
+	font-size: 1.2rem;
+	font-weight: normal;
+	line-height: 1.2;
+	text-align: center;
+}
+.history li .history-pt,
+.history li .history-prize {
+	color: var(--main-color);
+	font-size: 1.8rem;
+}
+.history li .history-sumi {
+	border: var(--middle-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	min-width: fit-content;
+	height: fit-content;
+	padding: 0.3rem 0.5rem;
+	color: var(--middle-gray);
+	font-size: 1.2rem;
+}
+.history li + li{
+	border-top: var(--border1);
+}
+.history p.no-history {
+	margin: 0 auto;
+	font-size: 1.8rem;
+	color: var(--middle-gray);
+	font-weight: 700;
+	text-align: center;
+}

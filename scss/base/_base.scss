@@ -1,0 +1,246 @@
+// 関数読み込み
+@use "../tools/function" as *;
+
+// 定数読み込み
+@use "../config/const" as *; 
+
+/*====================================================================
+　全体設定
+====================================================================*/
+.material-symbols {
+	font-family: var(--ms);
+}
+body {
+	position: relative;
+	background: #000;
+	min-height: 100dvh;
+	color: var(--black);
+	font-family: var(--main-font);
+	font-size: var(--default_font_size);
+	line-height: 1.5;
+	-webkit-tap-highlight-color:rgba(0,0,0,0);
+
+	&.fixed{
+		position: fixed;
+		width: 100%;
+		height: 100%;
+		left: 0;
+	}
+}
+main {
+	position: relative;
+	overflow-x: hidden;
+}
+
+a {
+	color: var(--red);
+}
+
+.caution li,
+.indent{
+	padding-left: 1em;
+	text-indent: -1em;
+	text-align: left;
+}
+.error {
+	background: var(--white);
+	border: var(--red) solid 0.2rem;
+	border-radius: 0.5rem;
+	padding: 0.5rem;
+	margin: 0.5rem auto;
+	max-width: 35.5rem;
+	color: var(--red);
+	font-weight: 700;
+	font-size: var(--mini_font_size);
+	text-align: center;
+}
+.red{
+	color: var(--red);
+}
+// ==================================================
+//    Scroll Animation Mixin
+//    --------------------------------------------------
+//    スクロール表示時に付与されるアニメーション定義
+//    --------------------------------------------------
+//    値一覧:
+//      rise    : 下からせり上がり
+//      rotate  : 回転しながら拡大
+//      scale   : 拡大表示
+//      tilt    : 傾き → 正位置
+//    ================================================== 
+
+/*--下からせり上がり--*/
+@mixin scroll-rise {
+	opacity : 0;
+	transform : translate(0, 5rem);
+
+	&in{
+		opacity : 1;
+		transform : translate(0, 0);
+	}
+}
+
+/*--回りながら大きくなる--*/
+@mixin scroll-rotate {
+	transform : rotateY(360deg) scale(0);
+	transform-origin: bottom;
+
+	&in {
+		transform : rotateY(0) scale(1);
+	}
+}
+
+/*--拡大--*/
+@mixin scroll-scale {
+	opacity : 0;
+	transform : scale(0);
+
+	&in {
+		opacity : 1;
+		transform : scale(1);
+	}
+}
+
+/*--傾き→正位置--*/
+@mixin scroll-tilt {
+	transform : rotate(-45deg);
+	transform-origin: left bottom;
+
+	&:nth-of-type(even){
+		transform : rotate(45deg);
+		transform-origin: right bottom;
+	}
+	&in,
+	&in:nth-of-type(even) {
+		transform : rotate(0);
+	}
+}
+
+//  --------------------------------------------------
+//    Animation Selector
+//   --------------------------------------------------
+//    案件ごとに使用するアニメーションを指定
+//    不要なパターンは mixin ごと削除してOK
+//   -------------------------------------------------- 
+$scroll-animation: rotate;
+
+.scroll {
+  transition: all 500ms;
+
+  @if $scroll-animation == rise {
+    @include scroll-rise;
+  }
+  @if $scroll-animation == rotate {
+    @include scroll-rotate;
+  }
+  @if $scroll-animation == scale {
+    @include scroll-scale;
+  }
+  @if $scroll-animation == tilt {
+    @include scroll-tilt;
+  }
+};
+
+
+
+//    --------------------------------------------------
+//    Utility Space
+//    --------------------------------------------------
+// 	ユーティリティ用途のため !important を使用しています。
+//  	レイアウト調整・微調整専用での利用を想定しています。
+//    -------------------------------------------------- 
+$spaces: (
+  "0": 0,
+  "05": 0.5,
+  "1": 1,
+  "15": 1.5,
+  "2": 2,
+  "3": 3,
+  "4": 4,
+  "5": 5
+);
+
+@each $key, $val in $spaces {
+  .mt#{$key} {
+    margin-top: #{$val}rem !important;
+  }
+
+  .mb#{$key} {
+    margin-bottom: #{$val}rem !important;
+  }
+}
+
+.center{text-align: center!important;}
+.left{text-align: left!important;}
+.right{text-align: right!important;}
+
+/*--------------見出し-----------*/
+h2{
+	margin: 0 auto 2rem;
+	text-align: center;
+}
+/*--------------------枠--------------------*/
+/*--フッタの高さ分、下部に余白を与えるために利用
+フッタが無いページでは不要--*/
+.section {
+	padding-bottom: 9rem;
+}
+
+.block {
+	padding: 2rem 0rem;
+}
+/*--共通の枠が必要な場合などに利用--*/
+.content{
+	background: var(--white);
+	border: var(--main-color) solid 0.2rem;
+	border-radius: 1rem;
+	padding: 2rem 1.5rem 3rem;
+	margin: 0 auto 2rem;
+	width: var(--inner_width);
+	box-shadow: inset 0 0 0 0.3rem var(--white), inset 0 0 0 0.5rem var(--main-color);
+}
+
+/*--アコーディオン--*/
+.accordion{
+	margin: 2rem auto;
+}
+.accordion_title{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--main-color);
+	border: none;
+	margin: 0;
+	padding: 1rem;
+	color: var(--white);
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.accordion_title::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5c5";
+	font-size: 1.5em;
+	right: 1rem;
+}
+.accordion_title.active::after{
+	transform: rotateZ(180deg);
+}
+.accordion_content + .accordion_title{
+	margin-top: 0.1rem;
+}
+.accordion_content{
+	display: none;
+	background: var(--white);
+	margin: 0;
+	padding: 1rem 0;
+	transform-origin: top;
+}
+.accordion .accordion_title.active + .accordion_content{
+	display: block;
+}
+.accordion_content.opne{
+	display: block;
+}

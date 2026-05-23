@@ -1,0 +1,88 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　参加時のご注意
+====================================================================*/
+.join_attention strong{
+	font-size: 1.8rem;
+}
+
+.join_attention a{
+	font-weight: 700;
+}
+
+.join_attention div{
+	background: var(--pale);
+	margin: 2rem 0 1rem;
+	padding: 0.5rem;
+}
+.join_attention li{
+	padding-left: 1em;
+	text-indent: -1em;
+	font-weight: 700;
+	font-size: var(--default_font_size);
+}
+.join_attention li + li{
+	margin-top: 0.5rem;
+}
+.join_attention div + ul li{
+	font-size: 1.2rem;
+	font-weight: normal;
+}
+
+/*------初回アクセス時-----*/
+.attention {
+	position: fixed;
+	background: rgba(0, 0, 0, 0.5);
+	width: 100%;
+	height: 100vh;
+	padding: 2rem;
+	top: 0;
+	left: 0;
+	text-align: center;
+	overflow-y: auto;
+}
+.attention div{
+	background: var(--white);
+	border-radius: 1rem;
+	height: 70%;
+	padding: 2rem;
+	margin-bottom: 2rem;
+	overflow-y: scroll;
+}
+.attention dl{
+	margin: 0 0 2rem;
+}
+.attention dt{
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: #333;
+	font-weight: 700;
+	font-size: 1.8rem;
+	padding: 1rem;
+}
+.attention dt span.material-symbols{
+	margin: 0 1rem;
+	color: #c92a19;
+	font-variation-settings: 'FILL' 1;
+}
+.attention dd {
+	padding: 0.5rem 0;
+	text-align: left;
+}
+.attention ul li{
+	padding: 0.5rem 1em;
+	text-indent: -1em;
+}
+.attention ul li img{
+	width: 15rem;
+	margin: 0 auto;
+}
+.attention ul li img.w100{
+	width: 100%;
+}

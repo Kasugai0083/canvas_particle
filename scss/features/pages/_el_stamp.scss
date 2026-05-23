@@ -1,0 +1,97 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　電子スタンプ押印画面
+====================================================================*/
+.stamp-area {
+	border: 0.2rem solid #ccc;
+	padding: 0.5rem;
+	margin: 2rem auto;
+	width: 30.1rem;
+	height: 30.1rem;
+}
+
+.stamp-area div {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 0.2rem solid #ccc;
+	height: 100%;
+	position: relative;
+}
+
+.stamp-area div p {
+	color: #999;
+	font-weight: 700;
+	font-size: 2.4rem;
+	text-align: center;
+}
+
+.bt-staff {
+	margin: 3rem auto 0 ;
+	text-align: right;
+}
+
+.bt-staff a {
+	background: #999;
+	border-radius: 100vw;
+	color: var(--white);
+	display: inline-block;
+	font-weight: 700;
+	font-size: 1.6rem;
+	padding: 0.5rem 2rem;
+	text-decoration: none;
+}
+/*====================================================================
+　電子スタンプ押印完了画面
+====================================================================*/
+.stamp-area .stamp {
+	transform: rotate(-8deg);
+	width: 90%;
+	animation: scale-down-center-roll_15 0.4s 0.8s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+.store-name {
+	margin: 2rem auto;
+	font-size: 1.8rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.use-date {
+	text-align: center;
+}
+
+.use-date strong {
+	background: #999;
+	border-radius: 100vw;
+	color: var(--white);
+	display: inline-block;
+	padding: 0.2rem 1rem;
+	margin-right: 1rem;
+}
+
+
+
+/*====================================================================
+　電子スタンプ スタッフ専用画面
+====================================================================*/
+.staffpass {
+	text-align: center;
+}
+
+.staffpass input {
+	width: 100%;
+}
+.staff_close{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 2rem auto;
+	font-size: 4rem;
+	color: var(--white);
+	font-variation-settings: 'FILL' 1;
+	text-decoration: none;
+}

@@ -1,0 +1,25 @@
+// 関数読み込み
+@use "../tools/function" as *;
+
+// 定数読み込み
+@use "../config/const" as *; 
+/*====================================================================
+　ブラウザ初期値のリセット
+====================================================================*/
+html,body,header,footer,main,section,nav,div,ul,ol,li,a,p,h1,h2,h3,h4,h5,h6,img,dl,dt,dd,form,label,input,textarea,span{
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+/*--ベースとなるフォントサイズ 1rem=10px想定--*/
+html{
+	font-size: calc(1000vw / 375);
+	scroll-behavior: smooth;
+}
+img {
+	display: block;
+	width: 100%;
+}
+ul{
+	list-style-type: none;
+}

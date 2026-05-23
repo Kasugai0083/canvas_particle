@@ -1,0 +1,36 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　言語選択
+====================================================================*/
+.language {
+	display: flex;
+	justify-content: center;
+	gap: 0 2rem;
+	margin: 2rem 0;
+}
+.language input[type=radio] {
+	display: none;
+}
+.language input[type="radio"]:checked + label {
+	background: var(--main-color);
+	color: var(--white);
+	border: var(--main-color) solid 0.2rem;
+}
+.language label {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #ccc;
+	border-radius: 0.5rem;
+	width: 12rem;
+	height: 7.5rem;
+	text-align: center;
+	color: var(--black);
+	font-size: 1.8rem;
+	font-weight: 700;
+	transition: 0.3s;
+}

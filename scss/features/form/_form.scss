@@ -1,0 +1,263 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　フォーム設定
+====================================================================*/
+.form dl{
+	margin: 1em auto 3.0rem;
+}
+.form dt {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	background: var(--pale);
+	padding: 0.5em;
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+.form dt small{
+	margin-left: 0.5rem;
+	font-size: 1.0rem;
+	word-break: break-word;
+}
+.form * + dt{
+	margin-top: 2rem;
+}
+.form dd {
+	margin-top: 0.5rem;
+	word-break: break-word;
+}
+.form dd.flex,
+.form dd.flex50{
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+.form dd.flex label {
+	margin-right: 1.0rem;
+}
+.form dd.flex50 label {
+	width: 50%;
+}
+.form dd.flex50 label {
+	width: 50%;
+}
+.form dd label {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.5rem;
+}
+.form dd.gender{
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 1.0rem;
+}
+.form dd.gender input{
+	display: none;
+}
+.form dd.gender label{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--white);
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	width: 100%;
+	padding: 1.0rem 1.5rem;
+	text-align: center;
+	color: var(--black);
+	font-weight: bold;
+	transition: .1s;
+}
+.form dd.gender label:has(input[type="radio"]:checked) {
+	background: var(--main-color);
+	border-color: var(--main-color);
+	color: var(--white);
+}
+.required {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--white);
+	border: var(--red) solid 0.1rem;
+	border-radius: 0.5rem;
+	padding: 0.2rem 0.5rem;
+	/* min-width: 3.6rem; */
+	max-height: 2.1rem;
+	color: var(--red);
+	font-size: 1.2rem;
+	line-height: 1;
+	word-break: keep-all;
+}
+.prize-name {
+	margin: 2rem auto;
+	font-size: 2.2rem;
+	font-weight: 700;
+	text-align: center;
+	color: var(--main-color);
+}
+.form .caution{
+	margin-top: 2rem;
+}
+.form .caution li{
+	font-size: 1.2rem;
+}
+.form_comp{
+	text-align: center;
+}
+.form_comp p{
+	margin: 2rem auto;
+}
+input[type="radio"] {
+	appearance: none;
+	position: relative;
+	background: var(--white);
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 50%;
+	width: 2rem;
+	min-width: 2rem;
+	height: 2rem;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+}
+input[type="radio"]:checked {
+	border-color: var(--main-color);
+}
+input[type="radio"]:checked:before {
+	position: absolute;
+	display: block;
+	content: "";
+	background: var(--main-color);
+	border-radius: 50%;
+	width: 1rem;
+	height: 1rem;
+	left: calc(50% - (1rem / 2));
+	top: calc(50% - (1rem / 2));
+}
+input[type="checkbox"] {
+	appearance: none;
+	position: relative;
+	background: var(--white);
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	width: 2rem;
+	min-width: 2rem;
+	height: 2rem;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+}
+input[type="checkbox"]:checked {
+	border-color: var(--main-color);
+}
+input[type="checkbox"]:checked:before {
+	position: absolute;
+	display: block;
+	background: var(--main-color);
+	content: "";
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	clip-path: polygon(6% 70%, 15% 54%, 43% 70%, 81% 8%, 97% 19%, 50% 95%);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="password"],
+textarea{
+	-webkit-appearance: none;
+	appearance: none;
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	min-height: 3.6rem;
+	padding: 0.5rem;
+	font-size: 1.6rem;
+	width: 100%;
+}
+input[type="date"]{
+	appearance: none;
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	min-height: 3.6rem;
+	padding: 0.5rem;
+	font-size: 1.6rem;
+}
+textarea[disabled] {
+	border-color: #ddd;
+}
+select {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	background: var(--white) url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E) no-repeat right 0.5rem top 55%;
+  background-size: 1.6rem 1.6rem;
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	max-width: 100%;
+	min-height: 3.6rem;
+	padding: 0.5rem 2.5rem 0.5rem 0.5rem;
+	font-size: 1.6rem;
+	color: var(--black);
+}
+option:checked{
+	background-color: var(--pale);
+}
+input:focus,
+select:focus,
+textarea:focus{
+	outline: var(--main-color) solid 0.2rem;
+}
+::placeholder {
+	color: #999;
+	font-size: 0.9em;
+}
+input#textPassword{
+	border: none;
+}
+.textPassword{
+	position: relative;
+	border: var(--light-gray) solid 0.1rem;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+.textPassword input,
+.textPassword input:focus{
+	outline: none;
+}
+.textPassword:has(input:focus){
+	outline: var(--main-color) solid 0.2rem;
+}
+#buttonEye {
+	position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100%;
+	width: 10%;
+	right: 0;
+	top: 0;
+}
+#buttonEye.visibility::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e8f4";
+}
+#buttonEye.visibility_off::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e8f5";
+}
+.other_checked{
+	display: none;
+}
+.form dd:has(.other:checked) .other_checked{
+	display: block;
+	margin-top: 0.2rem;
+}

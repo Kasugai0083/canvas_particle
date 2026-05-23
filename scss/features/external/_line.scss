@@ -1,0 +1,45 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　LINEログイン
+====================================================================*/
+.login{
+	position: relative;
+	padding: 2rem 0 3rem;
+	text-align: center;
+}
+body:has(.login){
+	position: relative;
+	background: var(--white);
+}
+.bt-line{
+	display: inline-flex;
+	background: #06c755;
+	border-radius: 1.0rem;
+	width: auto;
+	max-width: none;
+	padding: 0 0 0 5.4rem;
+	font-family: var(--main-font);
+	font-weight: 500;
+	line-height: 1;
+	box-shadow: none;
+}
+.bt-line::before{
+	background: url(../img/icon_line.svg) no-repeat center center/100% auto;
+	content: "";
+	width: 4rem;
+	height: 4rem;
+	position: absolute;
+	top: 50%;
+	left: 0.7rem;
+	transform: translateY(-50%);
+}
+.bt-line div {
+	width:100%;
+	display: block;
+  border-left: 1px rgba(0,0,0,0.08) solid;
+	padding: 2.0rem 4rem;
+}

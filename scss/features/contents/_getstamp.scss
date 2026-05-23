@@ -1,0 +1,352 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　スタンプ取得画面設定
+====================================================================*/
+.getstamp {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 2rem 0;
+	text-align: center;
+	overflow-y: scroll;
+	min-height: 100dvh;
+}
+/*--達成時のみにスタイルあてたい場合--
+.getstamp:has(.congrats){
+
+}*/
+.stampget{
+	font-size: 4rem;
+	font-weight: 900;
+	animation: scale-up-center 0.4s 1.2s cubic-bezier(0.175, 0.885, 0.320, 1.275) both;
+}
+.getstamp .stamp-img {
+	position: relative;
+	/*--flip-right-fwd使用時
+	perspective: 40rem;
+  transform-style: preserve-3d;--*/
+	animation: slide-right 1.2s ease-in reverse both;
+}
+.getstamp .stamp-img img{
+	width: 25rem;
+	height: 25rem;
+	margin: 1rem auto;
+	/*animation: scale-up-center 0.4s 0.1s cubic-bezier(0.175, 0.885, 0.320, 1.275) both;
+	animation: twisterInDown 1.0s 1s both;
+	animation: rendering 1.2s 1s steps(20) both;
+	animation: rendering-down 5s 1s linear both;
+	animation: flip-right-fwd 0.5s linear both;
+	*/
+	animation: bounce-in-top 1.2s both;
+}
+
+.getstamp .spot-title {
+	border-radius: 0.5rem;
+	font-size: 2rem;
+	font-weight: 700;
+	padding: 0.5rem 0;
+	animation: fade-in 1.2s 1.2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+.getstamp .message {
+	margin: 1.5rem auto;
+	font-weight: 700;
+	animation: fade-in 1.2s 1.2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+.getstamp .congrats {
+	margin: 1.5rem auto;
+	font-weight: 700;
+	font-size: 1.8rem;
+	animation: fade-in 1.2s 1.2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+.getstamp .button {
+	margin: 1.5rem auto;
+}
+
+.getstamp .close {
+	display: block;
+	margin: auto auto 3rem;
+	font-size: 4rem;
+	font-variation-settings: 'FILL' 1;
+	animation: fade-in 1.2s 1.2s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+}
+
+/*--共通--*/
+.splash{
+	position: fixed;
+	background: var(--white);
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+	overflow: hidden;
+	animation: fade-in 0.2s 1.0s cubic-bezier(0.390, 0.575, 0.565, 1.000) reverse both;
+}
+/*--押印--*/
+.splash div{
+	position: absolute;
+	width: 25rem;
+	height: 25rem;
+	top: 8rem;
+	left: calc(150% - 12.5rem);
+	animation: stamping 0.5s cubic-bezier(.31,0,.5,1.3) 2 alternate;
+}
+.splash div span{
+	box-sizing: border-box;
+	position: absolute;
+	background: #aa7525;
+	border: #c29044 solid 0.8rem;
+	border-radius: 50%;
+	width: 20rem;
+	height: 25rem;
+	top: -150%;
+	left: 0;
+	box-shadow: -2rem 0 0 #865c1d;
+}
+.splash div span::before{
+	position: absolute;
+	background: linear-gradient(180deg, rgba(197,160,105,1) 0%, rgba(170,117,37,1) 15%, rgba(221,199,167,1) 40%, rgba(170,117,37,1) 70%, rgba(197,160,105,1) 100%);
+	content: "";
+	border-radius: 10vw;
+	width: 15rem;
+	height: 8rem;
+	top: calc(50% - 4rem);
+	left: calc(50% - 1.5rem);
+}
+.splash div span::after{
+	position: absolute;
+	background: radial-gradient(circle, rgba(221,199,167,1) 0%, rgba(170,117,37,1) 64%, rgba(197,160,105,1) 100%);
+	border-radius: 50%;
+	content: "";
+	width: 15rem;
+	height: 15rem;
+	top: calc(50% - 7.5rem);
+	left: 15rem;
+}
+@keyframes stamping{
+	0%{transform: rotateZ(0deg) scale(0.2);}
+	50%{transform: rotateZ(-90deg) scale(1);}
+	100%{transform: rotateZ(-90deg) scale(1);}
+}
+
+/*--波紋
+.splash{
+	background-color: #bddaff;
+	animation: fade-in 1.6s 0.5s cubic-bezier(0.390, 0.575, 0.565, 1.000) reverse both;
+}
+.splash div{
+	position: absolute;
+	width: 35rem;
+	height: 35rem;
+	top: 2.5rem;
+	left: calc(50% - 17.5rem);
+}
+.splash div::before,
+.splash div::after,
+.splash div span,
+.splash div span::before,
+.splash div span::after{
+	position: absolute;
+	background: radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,0.16) 50%, rgba(0,0,0,0) 55%);
+	border-radius: 50%;
+	content: "";
+	width: 35rem;
+	height: 35rem;
+	top: 0rem;
+	left: calc(50% - 17.5rem);
+	animation: ripples 1.6s ease-out both;
+}
+.splash div::before{animation-delay: 0.3s;}
+.splash div::after{animation-delay: 0.7s;}
+.splash div span::before{animation-delay: 1.2s;}
+.splash div span::after{animation-delay: 1.8s;}
+@keyframes ripples{
+	0%{transform: scale(0);opacity: 1;}
+	100%{transform: scale(1.5);opacity: 0;}
+}
+--*/
+
+/*--扉
+.splash{
+	background: none;
+	animation: none;
+}
+.splash div::before,
+.splash div::after{
+	box-sizing: border-box;
+	position: absolute;
+	background: var(--white);
+	content: "";
+	width: 50%;
+	height: 100%;
+	box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.16);
+	animation-duration: 2s;
+	animation-timing-function: ease-out;
+	animation-delay: 0.2s;
+	animation-fill-mode: both;
+	z-index: 2;
+}
+.splash div::before{
+	top: 0;
+	left: 0;
+	animation-name: slide-out-left;
+}
+.splash div::after{
+	top: 0;
+	right: 0;
+	animation-name: slide-out-right;
+}
+@keyframes slide-out-left{
+	0%{transform: translateX(0);}
+	100%{transform: translateX(-110%);}
+}
+@keyframes slide-out-right{
+	0%{transform: translateX(0);}
+	100%{transform: translateX(110%);}
+}
+.splash div span{
+	position: absolute;
+	display: block;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+}
+.splash div span::before,
+.splash div span::after{
+	position: absolute;
+	background: var(--white);
+	content: "";
+	width: 100%;
+	height: 50%;
+	box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.16);
+	animation-duration: 1.3s;
+	animation-timing-function: ease-in-out;
+	animation-fill-mode: both;
+	animation-delay: 0.5s;
+}
+.splash div span::before{
+	top: 0;
+	left: 0;
+	animation-name: slide-out-top;
+}
+.splash div span::after{
+	bottom: 0;
+	left: 0;
+	animation-name: slide-out-bottom;
+}
+@keyframes slide-out-top{
+	0%{transform: translateY(0);}
+	100%{transform: translateY(-110%);}
+}
+@keyframes slide-out-bottom{
+	0%{transform: translateY(0);}
+	100%{transform: translateY(110%);}
+}
+--*/
+/*----*/
+.wipe{
+	position: fixed;
+	width: 100vw;
+	height: 100vh;
+	top: 0;
+	left: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 500;
+}
+.wipe div{
+	position: absolute;
+	width: 100%;
+	height: 100dvh;
+	left: 0;
+	top: 0;
+}
+/*
+.wipe div,
+.wipe div span{
+	position: absolute;
+	width: 200vw;
+	height: 200vw;
+	width: 100%;
+	height: 100%;
+	left: 50%;
+	top: 50%;
+	left: 0;
+	top: 0;
+}
+.wipe div::before,
+.wipe div::after,
+.wipe div span::before,
+.wipe div span::after{
+	position: absolute;
+	display: block;
+	background: var(--white);
+	background: url(../img/bg_stamplist.jpg) no-repeat top left/100% auto;
+	content: "";
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	opacity: 1;
+}
+.wipe div::before{
+	animation: wipe1 1.2s 0.5s ease-in 1 both;
+}
+.wipe div::after{
+	animation: wipe2 1.2s 0.5s ease-in 1 both;
+}
+.wipe div span::before{
+	animation: wipe3 1.2s 0.5s ease-in 1 both;
+}
+.wipe div span::after{
+	animation: wipe4 1.2s 0.5s ease-in 1 both;
+}
+@keyframes wipe1{
+	from{clip-path: polygon(50% 0, 100% 0, 0 100%, 50% 100%);}
+	to{clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);}
+}
+@keyframes wipe2{
+	from{clip-path: polygon(100% 0, 100% 50%, 0 50%, 0 100%);}
+	to{clip-path:   polygon(100% 0, 100% 0, 0 100%, 0 100%);}
+}
+@keyframes wipe3{
+	from{clip-path: polygon(100% 50%, 100% 100%, 0 0, 0 50%);}
+	to{clip-path: polygon(100% 50%, 100% 50%, 0 50%, 0 50%);}
+}
+@keyframes wipe4{
+	from{clip-path: polygon(50% 0, 50% 100%, 100% 100%, 0 0);}
+	to{clip-path:  polygon(0 0, 100% 100%, 100% 100%, 0 0);}
+}
+*/
+.wipe div::before,
+.wipe div::after{
+	position: absolute;
+	background: linear-gradient(var(--white) 50%,rgba(255,255,255,0) 50%);
+	background-repeat: repeat-y;
+	background-size: 100% 4rem;
+	background-position: center top;
+	content: "";
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	animation: wipe1 0.8s 0.5s ease-in 1 both;
+}
+.wipe div::after{
+	background-image: linear-gradient(rgba(255,255,255,0) 50%,var(--white) 50%);
+	animation-name: wipe2;
+}
+@keyframes wipe1{
+	from{clip-path: polygon(0 0, 110% 0, 100% 50%, 110% 100%, 0 100%);}
+	to{clip-path: polygon(0 0, 0 0, 0 50%, 0 100%, 0 100%);}
+}
+@keyframes wipe2{
+	from{clip-path: polygon(-10% 0, 100% 0, 100% 100%, -10% 100%, 0 50%);}
+	to{clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 50%);}
+}

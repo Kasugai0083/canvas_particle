@@ -1,0 +1,72 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　自動翻訳の設定方法
+====================================================================*/
+.translate h2{
+	margin-top: 0!important;
+}
+.translate h3.title {
+  background-color: #006298;
+  color: var(--white);
+  text-align: center;
+  padding: 0.5rem;
+  margin-bottom: 3rem;
+}
+.translate img {
+  display: block;
+  margin: 0.5rem auto;
+}
+.translate ol.numb {
+  list-style: none;
+  counter-reset: number;
+}
+.translate ol.numb li {
+  position: relative;
+  padding-left: 2rem;
+}
+.translate ol.numb li:not(:last-of-type) {
+  border-bottom: var(--dark-gray) dotted 0.2rem;
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
+}
+.translate ol.numb li::before {
+  position: absolute;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+  background: #006298;
+  counter-increment: number;
+  content: counter(number);
+  top: 0.2em;
+  left: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--white);
+  font-size: 0.7em;
+  text-align: center;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.translate ol.numb li div.box {
+  margin: 0.5rem 0.5rem 0.5rem -1.5rem;
+}
+.translate ol.numb li img.inline {
+  display: inline;
+  width: 2em;
+  margin: 0 0 -0.5rem;
+}
+.translate .siege{
+	border: var(--black) solid 0.1rem;
+	padding: 0.5rem;
+}
+.translate form{
+	margin: 0 auto 2rem;
+	text-align: center;
+}
+.eng{
+	display: none;
+}

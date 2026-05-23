@@ -1,0 +1,21 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　音声再生
+====================================================================*/
+.play {
+	text-align: center;
+}
+.play .title,
+.play .artist {
+	margin: 0.5rem auto;
+}
+.play audio{
+	position: relative;
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+}

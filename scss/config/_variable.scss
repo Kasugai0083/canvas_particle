@@ -1,0 +1,36 @@
+:root{
+	--black: #333;
+	--white: #fff;
+	--light-gray: #ccc;
+	--middle-gray: #999;
+	--dark-gray: #666;
+	--red: #d60148;
+	--orange: #ff8a1c;
+	--yellow: #ffea2d;
+	--blue: #1164e2;
+	--green: #24a740;
+	--pale: #f1ede0;
+	--main-color: #0072cf;
+	--sub-color: #184621;
+
+	--border1: var(--main-color) solid 0.1rem;
+
+	--ofset_center: calc(50% - 37.5rem / 2);
+
+	--main-font: 'Roboto', 'Noto Sans JP', sans-serif;
+	/*--Material Symbols設定 案件ごとに設定--*/
+	--ms: 'Material Symbols Sharp';
+	/*--個別にMaterial Symbolsを設定する場合--*/
+	--mso: 'Material Symbols Outlined';
+	--msr: 'Material Symbols Rounded';
+	--mss: 'Material Symbols Sharp';
+
+	// フォントサイズ
+	--default_font_size:1.4rem;
+	--mini_font_size:1.3rem;
+
+	// 幅
+	--inner_width:33.5rem;
+
+
+}

@@ -1,0 +1,75 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*--------------------リンク集--------------------*/
+.links {
+}
+
+/*--------------------シェア--------------------*/
+.share {
+	background: var(--white);
+	border-radius: 1rem;
+	padding: 2rem 1.5rem 3rem;
+	margin: 3rem auto;
+	width: var(--inner_width);
+}
+.share .copy-text {
+	margin: 1rem auto;
+	font-weight: 700;
+	font-size: 1.2rem;
+}
+.share ul {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	margin: 2rem 0 0;
+	padding: 0;
+}
+.share ul li {
+	position: relative;
+	border-radius: 50%;
+	width: 5rem;
+	height: 5rem;
+}
+.share ul li a{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 5rem;
+	height: 5rem;
+	font-size: 3rem;
+	color: var(--white);
+	text-decoration: none;
+}
+.share ul li a img{
+	position: relative;
+	width: 3rem;
+}
+.insta{
+	background: linear-gradient(135deg, #427eff 0%, #f13f79 70%) no-repeat;
+	overflow: hidden;
+}
+.insta::before{
+	position: absolute;
+	background: -webkit-radial-gradient(#ffdb2c 10%, rgba(255, 105, 34, 0.65) 55%, rgba(255, 88, 96, 0) 70%);
+	background: radial-gradient(#ffdb2c 10%, rgba(255, 105, 34, 0.65) 55%, rgba(255, 88, 96, 0) 70%);
+	content: '';
+	top: 2.3rem;
+	left: -1.8rem;
+	width: 6rem;
+	height: 6rem;
+}
+.insta i{
+	position: relative;
+}
+.twitter{
+	background: #000;
+}
+.fasebook{
+	background: #1877f2;
+}
+
+
+

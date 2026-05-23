@@ -1,0 +1,68 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　マイページ設定
+====================================================================*/
+.mypage {
+	text-align: center;
+}
+
+.mypage .title {
+	font-weight: 700;
+	font-size: 1.8rem;
+}
+.mypage .explain{
+	margin: 2rem auto;
+}
+/*====================================================================
+　マイページポップアップ設定
+====================================================================*/
+.popup {
+	display: none;
+	position: fixed;
+	background: rgba(0, 0, 0, 0.8);
+	width: 100%;
+	height: 100%;
+	padding: 2rem;
+	top: 0;
+	left: 0;
+	z-index: 500;
+}
+.popup > div {
+	background: var(--white);
+	padding: 2rem;
+	text-align: center;
+}
+.popup div strong {
+	color: var(--red);
+	font-size: 1.8rem;
+}
+.popup .close {
+	margin-top: 2rem;
+}
+/*--------------------ユーザー情報--------------------*/
+.info {
+	padding: 0 2rem;
+	margin: 2rem auto;
+}
+.info .name {
+	font-size: 2.1rem;
+	font-weight: 700;
+}
+.info .name small{
+	font-size: 1.7rem;
+}
+.info .myno {
+	font-size: 2.1rem;
+	font-weight: 700;
+}
+.info .myno small{
+	font-size: 1.5rem;
+}
+.info p {
+	font-size: 1.1rem;
+	text-align: center;
+}

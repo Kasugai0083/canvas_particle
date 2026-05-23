@@ -1,0 +1,48 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　スクラッチ画面設定
+====================================================================*/
+.scratch {
+	margin: 2rem auto 0;
+	text-align: center;
+}
+.scratch-message {
+	color: #e4007f;
+	font-size: 2.4rem;
+	font-weight: 700;
+	text-align: center;
+}
+#scratch {
+	position: relative;
+	display: inline-block;
+	width: var(--inner_width);
+	height: var(--inner_width);
+	margin: 2rem auto;
+}
+#scratch canvas {
+	margin: 0;
+	left: 0;
+}
+#elem{
+	width: 100%;
+	height: 100%;
+}
+#elem img {
+	top: 0;
+	left: 0;
+}
+
+.result {
+	display: none;
+	margin: 2rem auto;
+	text-align: center;
+	position: relative;
+	z-index: 20;
+}
+.result p {
+	font-weight: 700;
+}

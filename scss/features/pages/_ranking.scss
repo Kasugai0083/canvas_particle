@@ -1,0 +1,86 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　ランキング画面設定
+====================================================================*/
+.your-ranking {
+	color: var(--main-color);
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.your-ranking strong {
+	background: var(--main-color);
+	border-radius: 46rem;
+	color: var(--white);
+	display: inline-block;
+	width: 9.2rem;
+	height: 9.2rem;
+	text-align: center;
+	margin-bottom: 0.5rem;
+}
+
+.your-ranking strong img {
+	width: 56%;
+	display: inline-block;
+	margin: 0 auto;
+	padding-top: 1rem;
+}
+.ranking table{
+	border-collapse: collapse;
+	width: 100%;
+	margin: 2rem auto 0;
+}
+.ranking tr{
+	display: flex;
+	justify-content: flex-start;
+	align-items: flex-start;
+	gap: 1rem;
+}
+.ranking tr + tr{
+	border-top: var(--main-color) solid 0.1rem;
+	margin-top: 2rem;
+	padding-top: 1rem;
+}
+.ranking th{
+	width: 5.2rem;
+}
+.ranking th span{
+	background: var(--main-color);
+	border-radius: 10vw;
+	color: var(--white);
+	font-weight: 700;
+	font-size: 1.1rem;
+	display: block;
+	width: 5.2rem;
+	height: 5.2rem;
+	text-align: center;
+}
+.ranking tr:nth-of-type(1) span{
+	background-image: linear-gradient(208deg, rgba(255, 242, 58, 1), rgba(224, 162, 8, 1) 80%);
+}
+.ranking tr:nth-of-type(2) span{
+  background-image: linear-gradient(45deg, rgba(171, 171, 171, 1), rgba(219, 219, 219, 1) 45%, rgba(236, 236, 236, 1) 54%, rgba(198, 198, 198, 1) 64%, rgba(218, 218, 218, 1) 100%, rgba(172, 172, 172, 1) 100%, rgba(214, 214, 214, 1));
+}
+.ranking tr:nth-of-type(3) span{
+	background-image: linear-gradient(45deg, rgba(248, 134, 57, 1), rgba(97, 48, 48, 1));
+}
+.ranking th img {
+	width: 56%;
+	display: block;
+	margin: 0 auto;
+	padding-top: 0.5rem;
+}
+.ranking td{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: calc(100% - 6.2rem);
+	min-height: 3.2rem;
+	padding: 1.2rem 0;
+	font-size: 1.6rem;
+	font-weight: 700;
+}

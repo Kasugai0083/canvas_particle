@@ -1,0 +1,144 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　対象地点一覧
+====================================================================*/
+/* エリアリスト利用時 */
+.spot-list {
+}
+.spot-list .arealist {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	z-index: 5;
+}
+.spot-list .arealist span{
+	border: var(--main-color) solid 0.1rem;
+	border-radius: 10vw;
+	padding: 0.2rem 2rem;
+	text-decoration: none;
+	color: var(--main-color);
+	font-weight: 500;
+}
+.spot-list .arealist span.active{
+	background-color: var(--main-color);
+	color: var(--white);
+}
+.spot-list .area{
+	margin-top: 0.2rem;
+}
+.spot-list .areaname{
+	position: relative;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	background: var(--main-color);
+	border: none;
+	margin: 0;
+	padding: 1rem;
+	color: var(--white);
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+}
+.spot-list .areaname::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5c5";
+	font-size: 1.5em;
+	right: 1rem;
+}
+.spot-list .areaname.active::after{
+	transform: rotateZ(180deg);
+}
+.spot-list .area_list{
+	display: none;
+	background: var(--white);
+	margin: 0;
+	padding: 1rem 0;
+	transform-origin: top;
+}
+.spot-list .areaname.active + .area_list,
+.spot-list .areaname_list.opne{
+	display: block;
+}
+.spot-list .accordion_title{
+	justify-content: flex-start;
+}
+.spot-list ul + .accordion_title{
+	margin-top: 0.2rem;
+}
+/* エリアリスト利用時ここまで */
+
+.spot-list {
+}
+.spot-list li {
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+.spot-list li + li {
+	border-top: 0.1rem solid #ccc;
+}
+.spot-list li a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	padding: 1rem 3rem;
+	width: 100%;
+	color: #333;
+	font-weight: 700;
+	font-size: 1.8rem;
+	text-decoration: none;
+}
+.spot-list li a::after {
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e5cc";
+	font-size: 2.5rem;
+	font-variation-settings: 'wght' 300;
+	right: 0.5rem;
+}
+.spot-list li a img{
+	position: absolute;
+	width: 2.5rem;
+	left: 0;
+}
+.spot-list li a .category{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: var(--middle-gray);
+	border-radius: 10vw;
+	width: fit-content;
+	padding: 0.2rem 1.0rem;
+	margin-left: auto;
+	font-size: 1.2rem;
+	color: var(--white);
+}
+.checked::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\e834";
+	font-variation-settings: 'FILL' 1;
+	left: 0.5rem;
+	font-size: 1.4em;
+	font-weight: 400;
+	color: var(--main-color);
+}
+.nocheck::before{
+	position: absolute;
+	font-family: var(--ms);
+	content: "\eb36";
+	font-variation-settings: 'FILL' 1;
+	left: 0.5rem;
+	font-size: 1.4em;
+	font-weight: 400;
+	color: var(--light-gray);
+}

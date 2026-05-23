@@ -1,0 +1,73 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　壁紙画面設定
+====================================================================*/
+.wallpaper {
+	text-align: center;
+}
+.wallpaper .list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+}
+.wallpaper .list li{
+	width: calc(50% - 1rem);
+}
+/*--スワイプ式--*/
+.wallpaper .swiper-slide {
+	width: 70%!important;
+	margin-bottom: 3rem;
+}
+.wallpaper .swiper-container {
+	margin: 2rem auto!important;
+}
+.wallpaper .swiper-container .wallpaper-sample {
+	width: 50%;
+}
+.wallpaper .swiper-container .button{
+	font-size: 2rem;
+}
+
+.wallpaper .wallpaper-sample{
+	border: 0.1rem solid #ccc;
+	width: 80%;
+	margin: 2rem auto;
+}
+.wallpaper .button{
+	margin-top: 2rem;
+	font-size: 1.6rem;
+}
+.wallpaper .size {
+	border: 0.2rem dotted #ccc;
+	border-radius: 0.5rem;
+	margin: 2rem auto;
+	list-style-type: none;
+	text-align: center;
+}
+.wallpaper .size li {
+	border-bottom: 0.2rem dotted #ccc;
+}
+.wallpaper .size li:last-child {
+	border: none;
+}
+.wallpaper .size li a {
+	display: block;
+	width: 100%;
+	font-weight: 700;
+	text-decoration: none;
+	padding: 0.5rem;
+}
+.wallpaper .size li a span {
+	font-size: 1.0rem;
+}
+.wallpaper .download{
+	border: 0.1rem solid #ccc;
+	margin: 2rem auto;
+}
+.wallpaper p {
+	font-size: 1.2rem;
+}

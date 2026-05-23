@@ -1,0 +1,162 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　アルバム
+====================================================================*/
+.album {
+}
+
+.album ul {
+	list-style-type: none;
+	display: flex;
+	flex-wrap: wrap;
+	margin: 2rem auto;
+	gap: 0.5rem;
+}
+
+.album li {
+	padding: 0.2rem;
+	margin-bottom: 0.5rem;
+	text-align: center;
+	width: calc((100% - 1rem) / 3);
+	height: 12.4rem;
+}
+
+.album.en li {
+	height: 15rem;
+}
+
+.album li a {
+	background: #999;
+	color: var(--white);
+	display: block;
+	height: 12.4rem;
+	padding: 0.5rem 0.5rem 0;
+	text-decoration: none;
+	position: relative;
+}
+.album li p {
+	font-size: 1rem;
+	font-weight: 700;
+	position: relative;
+	z-index: 30;
+}
+.album li strong {
+	position: absolute;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.3rem;
+	background: var(--white);
+	border-radius: 100vw;
+	width: 90%;
+	padding: 0.25rem;
+	bottom: 1rem;
+	left: 50%;
+	color: #999;
+	font-size: 1rem;
+	font-weight: 700;
+	text-align: center;
+	transform: translateX(-50%);
+	z-index: 30;
+}
+.album li strong span{
+	font-size: 1.4em;
+}
+
+.album li img {
+	display: block;
+	height: 12.4rem;
+	object-fit: cover;
+	opacity: 0.6;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 20;
+}
+
+.album.en li img {
+	height: 12.4rem;
+}
+
+.album .sumi a {
+	background: #000;
+}
+
+.album .sumi strong {
+	width: 80%;
+}
+/*====================================================================
+　画像アップロード
+====================================================================*/
+.album .message {
+	font-weight: 700;
+	font-size: 1.6rem;
+	text-align: center;
+	color: #f00;
+}
+
+.models {
+	border: 0.2rem solid #ccc;
+	padding: 0.5rem;
+	margin-bottom: 2rem;
+}
+
+#input-group {
+	position: relative;
+	margin-bottom: 3rem;
+}
+
+#input-group input[type=file] {
+	display: none;
+}
+
+#input-group label {
+	position: relative;
+	display: inline-block;
+	background: #e8373d;
+	border-radius: 100vw;
+	padding: 0.5rem 1.5rem;
+	color: var(--white);
+	font-size: 1.6rem;
+	font-weight: 700;
+}
+
+#input-group label::after {
+	position: absolute;
+	content: "選択されていません";
+	color: #333;
+	font-size: 1.2rem;
+	height: 2rem;
+	width: auto;
+	line-height: 2rem;
+	right: -10em;
+	top: calc(50% - 1rem);
+}
+
+#input-group label.changed::after {
+	content: "";
+}
+
+#input-group .filename {
+	font-size: 1.2rem;
+	font-weight: 700;
+	display: block;
+	width: 18.75rem;
+	position: absolute;
+	right: 0;
+	top: calc(50% - 1rem);
+}
+
+.upload-attention {
+	border: 0.2rem solid #ccc;
+	font-size: 1.2rem;
+	padding: 0.5rem;
+	margin: 1rem 0 0;
+}
+.upload-img{
+	margin: 2rem auto;
+}

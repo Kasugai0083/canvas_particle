@@ -1,0 +1,59 @@
+// 関数読み込み
+@use "../../tools/function" as *;
+
+// 定数読み込み
+@use "../../config/const" as *; 
+/*====================================================================
+　FAQ
+====================================================================*/
+.faq .title{
+	background: var(--red);
+	padding: 1rem;
+	margin-bottom: 1rem;
+	font-size: 1.5rem;
+	color: var(--white);
+	font-weight: 700;
+	text-align: center;
+}
+.faq img {
+	width: 100%;
+	margin: 1rem 0;
+}
+.faq dt {
+	margin: 0;
+	padding: 1rem 0;
+	padding-left: 1.25em;
+	text-indent: -1.25em;
+	color: #185195;
+}
+.faq dt strong {
+	font-size: 1.8rem;
+}
+.faq dd  {
+	border-bottom: 0.1rem dotted #999;
+	margin: 0 0 1rem;
+	padding-bottom: 1em;
+	padding-left: 1.25em;
+	text-indent: -1.25em;
+}
+.faq dd strong {
+	font-size: 1.8rem;
+	color: var(--red);
+}
+.faq ul {
+	padding: 0.5rem 0 0.5rem 1em;
+	text-indent: -1em;
+}
+.faq .title2{
+	background: #006298;
+	padding: 0.5rem;
+	margin: 0.5rem 0;
+	color: var(--white);
+}
+.faq .midashi{
+	background: var(--red);
+	padding: 0.5rem;
+	margin: 0.5rem 0;
+	color: var(--white);
+	font-weight: 700;
+}
